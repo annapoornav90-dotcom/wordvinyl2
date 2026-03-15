@@ -297,6 +297,9 @@ async function redirectToAuth() {
   const challenge = base64urlencode(await sha256(verifier));
   const redirectUri = window.location.origin + window.location.pathname;
 
+  // DEBUG: Show exact redirect URI — remove this after fixing
+  alert('Redirect URI being sent to Spotify:\n\n' + redirectUri + '\n\nAdd this EXACT string to your Spotify Dashboard Redirect URIs.');
+
   const params = new URLSearchParams({
     client_id: CLIENT_ID,
     response_type: 'code',
