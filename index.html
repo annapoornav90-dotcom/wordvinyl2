@@ -295,7 +295,7 @@ async function redirectToAuth() {
   const verifier = generateRandomString(64);
   sessionStorage.setItem('pkce_verifier', verifier);
   const challenge = base64urlencode(await sha256(verifier));
-  const redirectUri = window.location.origin + window.location.pathname;
+  const redirectUri = 'https://www.wordvinyl.com/';
 
   const params = new URLSearchParams({
     client_id: CLIENT_ID,
@@ -310,7 +310,7 @@ async function redirectToAuth() {
 
 async function exchangeCode(code) {
   const verifier = sessionStorage.getItem('pkce_verifier');
-  const redirectUri = window.location.origin + window.location.pathname;
+  const redirectUri = 'https://www.wordvinyl.com/';
 
   const res = await fetch('https://accounts.spotify.com/api/token', {
     method: 'POST',
